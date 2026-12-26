@@ -1,0 +1,25 @@
+name: cbse_dataset
+
+services:
+  drizzle_gateway:
+    container_name: drizzle_gateway
+    image: ghcr.io/drizzle-team/gateway:latest
+
+    restart: on-failure
+
+    volumes:
+      - ./drizzle_data/:/app
+      - ./data/:/db
+
+    ports:
+      - 4983:4983
+
+    environment:
+      # copy .env.example as .env and set a password, otherwise this default is used
+      MASTERPASS: ${DRIZZLE_MASTERPASS:-default_password123}
+
+networks:
+  default:
+    name: cbse_dataset_network
+    enable_ipv6: true
+
