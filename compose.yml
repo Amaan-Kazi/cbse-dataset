@@ -1,6 +1,16 @@
 name: cbse_dataset
 
 services:
+  app:
+    container_name: cbse_dataset_app
+    build: ./app
+
+    volumes:
+      - ./app/:/app
+
+    ports:
+      - 8000:8080
+
   drizzle_gateway:
     container_name: drizzle_gateway
     image: ghcr.io/drizzle-team/gateway:latest
