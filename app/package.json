@@ -1,0 +1,11 @@
+{
+  "name": "cbse-dataset",
+  "version": "1.0.0",
+  "main": "static/index.js",
+  "author": "",
+  "license": "",
+  "description": "",
+  "dependencies": {
+    "mupdf-webviewer": "^0.12.1"
+  }
+}

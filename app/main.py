@@ -1,4 +1,7 @@
-from nicegui import ui
+from nicegui import app, ui
+
+def onTextSelection():
+    ui.notify("Text Selected")
 
 @ui.page('/')
 def page():
@@ -6,13 +9,21 @@ def page():
     ui.query('.nicegui-content').classes('p-0 h-[100vh]')
     ui.dark_mode().enable()
 
+    # https://nicegui.io/documentation/generic_events#custom_events
+    ui.on('pdf-text-selected', onTextSelection)
+
     with ui.splitter(limits=(25,75)).classes('w-full h-full') as splitter:
         with splitter.before:
-            with ui.element('div').classes('p-3 w-full h-full'):
-                ui.label("First Part")
+            ui.html('<div id="viewer" style="height: 100%;"></div>', tag = 'div').classes('w-full h-full')
         with splitter.after:
             with ui.element('div').classes('p-3 w-full h-full'):
-                ui.label("Second Part")
+                ui.label("Second part")
 
+    ui.add_body_html('<script type="module" src="static/viewer.js" defer></script>')
+
+
+app.add_static_files("/static", "static")
+app.add_static_files("/node_modules", "node_modules")
+app.add_media_files("/media", "media")
 ui.run()
 
