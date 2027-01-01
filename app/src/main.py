@@ -1,5 +1,16 @@
 from nicegui import app, ui
 
+import db
+
+
+db.cursor.execute("""
+    SELECT * FROM subjects;
+""")
+
+for row in db.cursor.fetchall():
+    print(row)
+
+
 def onTextSelection():
     ui.notify("Text Selected")
 
@@ -22,8 +33,16 @@ def page():
     ui.add_body_html('<script type="module" src="static/viewer.js" defer></script>')
 
 
-app.add_static_files("/static", "static")
+app.add_static_files("/static", "src/static")
 app.add_static_files("/node_modules", "node_modules")
-app.add_media_files("/media", "media")
+app.add_media_files("/media", "src/media")
+
+@app.on_shutdown
+async def shutdown():
+    db.connection.commit()
+    db.connection.close()
+    print("Database connection closed")
+    print("Shutting Down")
+
 ui.run()
 

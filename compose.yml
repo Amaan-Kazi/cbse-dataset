@@ -7,6 +7,10 @@ services:
 
     volumes:
       - ./app/:/app
+      - ./database/data/:/db
+
+    environment:
+      DATABASE_PATH: "/db/dataset.db"
 
     ports:
       - 8000:8080
